@@ -1,3 +1,13 @@
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%
+	String language = request.getParameter("language");
+	if (language != null) {
+		session.setAttribute("language", language);
+	}
+	String currentLanguage = (String) session.getAttribute("language");
+%>
+<fmt:setLocale value="<%= currentLanguage %>" />
+
 <header class="pb-3 mb-4 border-bottom">
 	<div class="container d-flex flex-wrap justify-content-center">
 		<a href="./welcome.jsp"

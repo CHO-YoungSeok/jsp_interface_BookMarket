@@ -65,4 +65,11 @@ public class BookRepository {
 	public void addBook(Book book) {
 		listOfBooks.add(book);
 	}
+
+	public void deleteBook(String bookId) {
+		Book book = getBookById(bookId);
+		if (book != null) {
+			listOfBooks.remove(book);
+		}
+	}
 }

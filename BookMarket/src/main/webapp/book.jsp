@@ -1,4 +1,5 @@
 <%@ page contentType="text/html; charset=utf-8" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ page import="dto.Book" %>
 <%@ page import="dao.BookRepository" %>
 <html>
@@ -7,6 +8,7 @@
 <title>도서 정보</title>
 </head>
 <body>
+	<fmt:bundle basename="bundle.message">
 	<div class="container py-4">
 		<%@ include file="menu.jsp" %>
 		
@@ -30,21 +32,23 @@
 			<div class="col-md-6">
 				<h3><b><%= book.getName() %></b></h3>
 				<p><%= book.getDescription() %></p>
-				<p><b>도서코드 : </b><span class="badge text-bg-danger"><%= book.getBookId() %></span></p>
-				<p><b>저자</b> : <%= book.getAuthor() %></p>
-				<p><b>출판사</b> : <%= book.getPublisher() %></p>
-				<p><b>출판일</b> : <%= book.getReleaseDate() %></p>
-				<p><b>분류</b> : <%= book.getCategory() %></p>
-				<p><b>재고수</b> : <%= book.getUnitsInStock() %></p>
-				<h4><%= book.getUnitPrice() %>원</h4>
+				<p><b><fmt:message key="bookId" /> : </b><span class="badge text-bg-danger"><%= book.getBookId() %></span></p>
+				<p><b><fmt:message key="author" /></b> : <%= book.getAuthor() %></p>
+				<p><b><fmt:message key="publisher" /></b> : <%= book.getPublisher() %></p>
+				<p><b><fmt:message key="releaseDate" /></b> : <%= book.getReleaseDate() %></p>
+				<p><b><fmt:message key="category" /></b> : <%= book.getCategory() %></p>
+				<p><b><fmt:message key="unitsInStock" /></b> : <%= book.getUnitsInStock() %></p>
+				<h4><fmt:message key="unitPrice" /> : <%= book.getUnitPrice() %></h4>
 				<p>
 					<a href="#" class="btn btn-info">도서주문 &raquo;</a>
 					<a href="./books.jsp" class="btn btn-secondary">도서 목록 &raquo;</a>
+					<a href="./deleteBook.jsp?id=<%= book.getBookId() %>" class="btn btn-danger" onclick="return confirm('정말 삭제하시겠습니까?');">삭제 &raquo;</a>
 				</p>
 			</div>
 		</div>
 		
 		<jsp:include page="footer.jsp" />
 	</div>
+	</fmt:bundle>
 </body>
 </html>

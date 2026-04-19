@@ -7,7 +7,6 @@
 <title>도서 등록</title>
 </head>
 <body>
-	<fmt:setLocale value='<%=request.getParameter("language") %>' />
 	<fmt:bundle basename="bundle.message">
 	<div class="container py-4">
 		<%@ include file="menu.jsp" %>
@@ -21,7 +20,6 @@
 		
 		<div class="row align-items-md-stretch">
 			<div class="text-end">
-				<a href="?language=ko">Korean</a> | <a href="?language=en">English</a>
 				<a href="logout.jsp" class="btn btn-sm btn-success pull-right">logout</a>
 			</div>
 			<form name="newBook" action="./processAddBook.jsp" method="post" enctype="multipart/form-data">
