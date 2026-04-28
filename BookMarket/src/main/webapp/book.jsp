@@ -2,6 +2,7 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ page import="dto.Book" %>
 <%@ page import="dao.BookRepository" %>
+<%@ page errorPage = "exceptionNoBookId.jsp" %>
 <html>
 <head>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -43,6 +44,7 @@
 					<a href="#" class="btn btn-info">도서주문 &raquo;</a>
 					<a href="./books.jsp" class="btn btn-secondary">도서 목록 &raquo;</a>
 					<a href="./deleteBook.jsp?id=<%= book.getBookId() %>" class="btn btn-danger" onclick="return confirm('정말 삭제하시겠습니까?');">삭제 &raquo;</a>
+					<a href="./modifyBook.jsp?id=<%= book.getBookId() %>" class="btn btn-danger" onclick="return confirm('정말 수정하시겠습니까?');">수정 &raquo;</a>
 				</p>
 			</div>
 		</div>

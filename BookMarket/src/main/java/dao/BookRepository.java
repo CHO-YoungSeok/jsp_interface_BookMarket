@@ -72,4 +72,13 @@ public class BookRepository {
 			listOfBooks.remove(book);
 		}
 	}
+	
+	public void modifyBook(String bookId, Book newBook) {
+		Book book = getBookById(bookId);
+		if (book != null) {
+			listOfBooks.remove(book);
+		}
+		
+		listOfBooks.add(newBook);
+	}
 }

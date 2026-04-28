@@ -27,7 +27,7 @@
 	String condition = multi.getParameter("condition");
 
 	Integer price;
-
+	
 	if (unitPrice.isEmpty())
 		price = 0;
 	else
@@ -58,7 +58,7 @@
 	newBook.setUnitsInStock(stock);
 	newBook.setCondition(condition);
 	newBook.setFilename(filename);
-
+	
 	dao.addBook(newBook);
 
 	response.sendRedirect("books.jsp");
