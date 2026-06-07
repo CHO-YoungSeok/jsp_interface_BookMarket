@@ -2,8 +2,8 @@
 <%@ page import="com.oreilly.servlet.*" %>
 <%@ page import="com.oreilly.servlet.multipart.*" %>
 <%@ page import="java.util.*" %>
-<%@ page import="dto.Book" %>
-<%@ page import="dao.BookRepository" %>
+<%@ page import="java.sql.*" %>
+<%@ include file="dbconn.jsp" %>
 
 <%
 	request.setCharacterEncoding("UTF-8");
@@ -13,8 +13,6 @@
 	String encType = "utf-8";
 
 	MultipartRequest multi = new MultipartRequest(request, realFolder, maxSize, encType, new DefaultFileRenamePolicy());
-	
-	String oldBookId = multi.getParameter("oldBookId");
 
 	String bookId = multi.getParameter("bookId");
 	String name = multi.getParameter("name");
@@ -28,45 +26,53 @@
 	String condition = multi.getParameter("condition");
 
 	Integer price;
-	if (unitPrice == null || unitPrice.isEmpty())
+	if (unitPrice.isEmpty())
 		price = 0;
 	else
 		price = Integer.valueOf(unitPrice);
 
 	long stock;
-	if (unitsInStock == null || unitsInStock.isEmpty())
+	if (unitsInStock.isEmpty())
 		stock = 0;
 	else
 		stock = Long.valueOf(unitsInStock);
 
 	Enumeration files = multi.getFileNames();
 	String fname = (String) files.nextElement();
-	String filename = multi.getFilesystemName(fname);
-	
-	BookRepository dao = BookRepository.getInstance();	
-	Book oldBook = dao.getBookById(bookId);
+	String fileName = multi.getFilesystemName(fname);
 
-	// 만약 새로운 이미지가 업로드되지 않았다면 기존 이미지 파일명을 유지합니다.
-	if (filename == null || filename.isEmpty()) {
-		if (oldBook != null) {
-			filename = oldBook.getFilename();
+	PreparedStatement pstmt = null;
+	ResultSet rs = null;
+
+	String sql = "SELECT * FROM book WHERE b_id=?";
+	pstmt = conn.prepareStatement(sql);
+	pstmt.setString(1, bookId);
+	rs = pstmt.executeQuery();
+
+	if (rs.next()) {
+		if (fileName == null) {
+			fileName = rs.getString("b_fileName");
 		}
+		
+		sql = "UPDATE book SET b_name=?, b_unitPrice=?, b_author=?, b_description=?, b_publisher=?, b_category=?, b_unitsInStock=?, b_releaseDate=?, b_condition=?, b_fileName=? WHERE b_id=?";
+		pstmt = conn.prepareStatement(sql);
+		pstmt.setString(1, name);
+		pstmt.setInt(2, price);
+		pstmt.setString(3, author);
+		pstmt.setString(4, description);
+		pstmt.setString(5, publisher);
+		pstmt.setString(6, category);
+		pstmt.setLong(7, stock);
+		pstmt.setString(8, releaseDate);
+		pstmt.setString(9, condition);
+		pstmt.setString(10, fileName);
+		pstmt.setString(11, bookId);
+		pstmt.executeUpdate();
 	}
 
-	Book newBook = new Book();
-	newBook.setBookId(bookId);
-	newBook.setName(name);
-	newBook.setUnitPrice(price);
-	newBook.setAuthor(author);
-	newBook.setPublisher(publisher);
-	newBook.setReleaseDate(releaseDate);
-	newBook.setDescription(description);
-	newBook.setCategory(category);
-	newBook.setUnitsInStock(stock);
-	newBook.setCondition(condition);
-	newBook.setFilename(filename);
+	if (rs != null) rs.close();
+	if (pstmt != null) pstmt.close();
+	if (conn != null) conn.close();
 
-	dao.modifyBook(bookId, newBook);
-
-	response.sendRedirect("books.jsp");
+	response.sendRedirect("editBook.jsp?edit=update");
 %>

@@ -1,4 +1,6 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ page contentType="text/html; charset=utf-8" %>
 <%
 	String language = request.getParameter("language");
 	if (language != null) {
@@ -21,9 +23,39 @@
 		</a>
 
 		<ul class="nav nav-pills">
-			<li class="nav-item"><a href="./welcome.jsp" class="nav-link text-dark">Home</a></li>
-			<li class="nav-item"><a href="./books.jsp" class="nav-link text-dark">Book List</a></li>
-			<li class="nav-item"><a href="./addBook.jsp" class="nav-link text-dark">Add Book</a></li>
+			<li class="nav-item"><a href="<c:url value='/welcome.jsp' />" class="nav-link text-dark">Home</a></li>
+			<li class="nav-item"><a href="<c:url value='/books.jsp' />" class="nav-link text-dark">도서 목록</a></li>
+			<li class="nav-item"><a href="<c:url value='/cart.jsp' />" class="nav-link text-dark">Cart</a></li>
+			<li class="nav-item"><a href="<c:url value='/addBook.jsp' />" class="nav-link">도서 등록</a></li>
+			<li class="nav-item"><a href="<c:url value='/editBook.jsp?edit=update' />" class="nav-link">도서 수정</a></li>
+			<li class="nav-item"><a href="<c:url value='/editBook.jsp?edit=delete' />" class="nav-link">도서 삭제</a></li>
+			<li class="nav-item"><a href="<c:url value='/admin/memberList.jsp' />" class="nav-link">회원 관리</a></li>
+			<%
+			// 1순위: admin 권한 검사
+			if (request.isUserInRole("admin")) {
+		%>
+				<li class="nav-item"><a href="<c:url value='/logout.jsp' />" class="nav-link text-dark">로그아웃</a></li>
+				<li style="padding-top: 7px; color: #764ba2"><strong>[관리자: <%= request.getRemoteUser() %>]</strong></li>
+		<%
+			// 2순위: 일반 회원 세션 검사
+			} else if (session.getAttribute("sessionId") != null) {
+		%>
+				<li class="nav-item"><a href="<c:url value='/member/logoutMember.jsp' />" class="nav-link text-dark">로그아웃</a></li>
+				<li class="nav-item"><a href="<c:url value='/member/updateMember.jsp' />" class="nav-link text-dark">회원 수정</a></li>
+				<li style="padding-top: 7px; color: black">[${sessionId} 님]</li>
+		<%
+			// 3순위: 미로그인 (게스트)
+			} else {
+		%>
+				<li class="nav-item"><a href="<c:url value='/member/loginMember.jsp' />" class="nav-link text-dark">회원 로그인</a></li>
+				<li class="nav-item"><a href="<c:url value='/admin/adminLogin.jsp' />" class="nav-link text-dark">관리자 로그인</a></li>
+		<%
+			}
+		%>
+		
+			
+			
+			
 		</ul>
 	</div>
 </header>

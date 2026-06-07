@@ -1,12 +1,20 @@
 <%@ page contentType="text/html; charset=utf-8" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<%@ page import="dto.Book" %>
-<%@ page import="dao.BookRepository" %>
+<%@ page import="java.sql.*" %>
 <%@ page errorPage = "exceptionNoBookId.jsp" %>
 <html>
 <head>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
 <title>도서 정보</title>
+<script type="text/javascript">
+	function addToCart() {
+		if (confirm("도서를 장바구니에 추가하시겠습니까?")) {
+			document.addForm.submit();
+		} else {
+			document.addForm.reset();
+		}
+	}
+</script>
 </head>
 <body>
 	<fmt:bundle basename="bundle.message">
@@ -20,34 +28,47 @@
 			</div>
 		</div>
 		
+		<%@ include file="dbconn.jsp" %>
 		<%
 			String id = request.getParameter("id");
-			BookRepository bookDAO = BookRepository.getInstance();
-			Book book = bookDAO.getBookById(id);
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			String sql = "SELECT * FROM book WHERE b_id=?";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, id);
+			rs = pstmt.executeQuery();
+			if (rs.next()) {
 		%>
 		
 		<div class="row align-items-md-stretch">
 			<div class="col-md-5">
-				<img src="./resources/images/<%= book.getFilename() %>" style="width: 70%" />
+				<img src="./resources/images/<%= rs.getString("b_fileName") %>" style="width: 70%" />
 			</div>
 			<div class="col-md-6">
-				<h3><b><%= book.getName() %></b></h3>
-				<p><%= book.getDescription() %></p>
-				<p><b><fmt:message key="bookId" /> : </b><span class="badge text-bg-danger"><%= book.getBookId() %></span></p>
-				<p><b><fmt:message key="author" /></b> : <%= book.getAuthor() %></p>
-				<p><b><fmt:message key="publisher" /></b> : <%= book.getPublisher() %></p>
-				<p><b><fmt:message key="releaseDate" /></b> : <%= book.getReleaseDate() %></p>
-				<p><b><fmt:message key="category" /></b> : <%= book.getCategory() %></p>
-				<p><b><fmt:message key="unitsInStock" /></b> : <%= book.getUnitsInStock() %></p>
-				<h4><fmt:message key="unitPrice" /> : <%= book.getUnitPrice() %></h4>
+				<h3><b><%= rs.getString("b_name") %></b></h3>
+				<p><%= rs.getString("b_description") %></p>
+				<p><b><fmt:message key="bookId" /> : </b><span class="badge text-bg-danger"><%= rs.getString("b_id") %></span></p>
+				<p><b><fmt:message key="author" /></b> : <%= rs.getString("b_author") %></p>
+				<p><b><fmt:message key="publisher" /></b> : <%= rs.getString("b_publisher") %></p>
+				<p><b><fmt:message key="releaseDate" /></b> : <%= rs.getString("b_releaseDate") %></p>
+				<p><b><fmt:message key="category" /></b> : <%= rs.getString("b_category") %></p>
+				<p><b><fmt:message key="unitsInStock" /></b> : <%= rs.getString("b_unitsInStock") %></p>
+				<h4><fmt:message key="unitPrice" /> : <%= rs.getString("b_unitPrice") %></h4>
 				<p>
-					<a href="#" class="btn btn-info">도서주문 &raquo;</a>
-					<a href="./books.jsp" class="btn btn-secondary">도서 목록 &raquo;</a>
-					<a href="./deleteBook.jsp?id=<%= book.getBookId() %>" class="btn btn-danger" onclick="return confirm('정말 삭제하시겠습니까?');">삭제 &raquo;</a>
-					<a href="./modifyBook.jsp?id=<%= book.getBookId() %>" class="btn btn-danger" onclick="return confirm('정말 수정하시겠습니까?');">수정 &raquo;</a>
+					<form name="addForm" action="./addCart.jsp?id=<%= rs.getString("b_id") %>" method="post">
+						<a href="#" class="btn btn-info" onclick="addToCart()">장바구니 담기</a>
+						<a href="./cart.jsp" class="btn btn-warning">장바구니 &raquo;</a>
+						<a href="./books.jsp" class="btn btn-secondary">도서 목록 &raquo;</a>
+					</form>
 				</p>
 			</div>
 		</div>
+		<%
+			}
+			if (rs != null) rs.close();
+			if (pstmt != null) pstmt.close();
+			if (conn != null) conn.close();
+		%>
 		
 		<jsp:include page="footer.jsp" />
 	</div>
