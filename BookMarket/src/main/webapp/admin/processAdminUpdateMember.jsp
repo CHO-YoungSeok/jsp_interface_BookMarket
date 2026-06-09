@@ -1,8 +1,10 @@
 <%@ page contentType="text/html; charset=utf-8" %>
 <%@ page import="java.sql.*" %>
+<%
+	request.setCharacterEncoding("UTF-8"); // ← 반드시 include 및 getParameter() 호출 전에 위치해야 함
+%>
 <%@ include file="../dbconn.jsp" %>
 <%
-	request.setCharacterEncoding("UTF-8");
 
 	// 관리자 권한 확인 (Tomcat 컨테이너 인증)
 	if (!request.isUserInRole("admin")) {
@@ -34,7 +36,8 @@
 		pstmt.setString(8, id);
 		pstmt.executeUpdate();
 	} catch(SQLException ex) {
-		out.println("SQLException: " + ex.getMessage());
+		// sendRedirect 전에 out.println을 쓰면 충돌 발생 → 세션에 에러 저장 후 리다이렉트
+		session.setAttribute("updateError", ex.getMessage());
 	} finally {
 		if (pstmt != null)
 			pstmt.close();

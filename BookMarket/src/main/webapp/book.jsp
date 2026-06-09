@@ -14,6 +14,13 @@
 			document.addForm.reset();
 		}
 	}
+	
+	function deleteConfirm(id) {
+		if (confirm("해당 도서를 삭제합니다!!") == true)
+			location.href = "./deleteBook.jsp?id=" + id;
+		else
+			return;
+	}
 </script>
 </head>
 <body>
@@ -59,6 +66,14 @@
 						<a href="#" class="btn btn-info" onclick="addToCart()">장바구니 담기</a>
 						<a href="./cart.jsp" class="btn btn-warning">장바구니 &raquo;</a>
 						<a href="./books.jsp" class="btn btn-secondary">도서 목록 &raquo;</a>
+						<%
+							if (request.isUserInRole("admin")) {
+						%>
+						<a href="./updateBook.jsp?id=<%= rs.getString("b_id") %>" class="btn btn-success">수정 &raquo;</a>
+						<a href="#" onclick="deleteConfirm('<%= rs.getString("b_id") %>')" class="btn btn-danger">삭제 &raquo;</a>
+						<%
+							}
+						%>
 					</form>
 				</p>
 			</div>

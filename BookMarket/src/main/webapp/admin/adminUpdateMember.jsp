@@ -4,7 +4,6 @@
 <html>
 <head>
 <link rel="stylesheet" href="../resources/css/bootstrap.min.css" />
-<script src="../resources/js/validation.js"></script>
 <title>회원 정보 수정 (관리자)</title>
 <style>
 	.admin-badge {
@@ -65,13 +64,17 @@
 					<div class="mb-3 row">
 						<label class="col-sm-3 col-form-label">비밀번호</label>
 						<div class="col-sm-9">
-							<input type="password" name="password" class="form-control" value="<%= rs.getString("password") %>">
+							<input type="password" name="password" id="m_password" class="form-control" value="<%= rs.getString("password") %>">
+							<div class="invalid-feedback"></div>
+							<small class="text-muted">규칙: 필수 입력 / 최대 10자</small>
 						</div>
 					</div>
 					<div class="mb-3 row">
 						<label class="col-sm-3 col-form-label">성명</label>
 						<div class="col-sm-9">
-							<input type="text" name="name" class="form-control" value="<%= rs.getString("name") %>">
+							<input type="text" name="name" id="m_name" class="form-control" value="<%= rs.getString("name") %>">
+							<div class="invalid-feedback"></div>
+							<small class="text-muted">규칙: 필수 입력 / 최대 10자</small>
 						</div>
 					</div>
 					<div class="mb-3 row">
@@ -92,30 +95,37 @@
 					<div class="mb-3 row">
 						<label class="col-sm-3 col-form-label">생일</label>
 						<div class="col-sm-9">
-							<input type="text" name="birth" class="form-control" value="<%= rs.getString("birth") %>">
+							<input type="text" name="birth" id="m_birth" class="form-control" value="<%= rs.getString("birth") %>" placeholder="YYYY-MM-DD">
+							<div class="invalid-feedback"></div>
 						</div>
 					</div>
 					<div class="mb-3 row">
 						<label class="col-sm-3 col-form-label">이메일</label>
 						<div class="col-sm-9">
-							<input type="email" name="mail" class="form-control" value="<%= rs.getString("mail") %>">
+							<input type="email" name="mail" id="m_mail" class="form-control" value="<%= rs.getString("mail") %>">
+							<div class="invalid-feedback"></div>
+							<small class="text-muted">규칙: 선택 입력 / 이메일 형식 / 최대 30자</small>
 						</div>
 					</div>
 					<div class="mb-3 row">
 						<label class="col-sm-3 col-form-label">전화번호</label>
 						<div class="col-sm-9">
-							<input type="text" name="phone" class="form-control" value="<%= rs.getString("phone") %>">
+							<input type="text" name="phone" id="m_phone" class="form-control" value="<%= rs.getString("phone") %>">
+							<div class="invalid-feedback"></div>
+							<small class="text-muted">규칙: 선택 입력 / 숫자·-·+ 허용 / 최대 20자</small>
 						</div>
 					</div>
 					<div class="mb-3 row">
 						<label class="col-sm-3 col-form-label">주소</label>
 						<div class="col-sm-9">
-							<input type="text" name="address" class="form-control" value="<%= rs.getString("address") %>">
+							<input type="text" name="address" id="m_address" class="form-control" value="<%= rs.getString("address") %>">
+							<div class="invalid-feedback"></div>
+							<small class="text-muted">규칙: 선택 입력 / 최대 90자</small>
 						</div>
 					</div>
 					<div class="mb-3 row">
 						<div class="col-sm-offset-3 col-sm-9">
-							<button type="button" class="btn btn-primary" onclick="checkMember('adminUpdateMember')">수정</button>
+							<input type="submit" class="btn btn-primary" value="수정">
 							<a href="memberList.jsp" class="btn btn-secondary">취소</a>
 						</div>
 					</div>
@@ -137,5 +147,6 @@
 
 		<%@ include file="../footer.jsp" %>
 	</div>
+	<script src="../resources/js/validation.js?v=<%= System.currentTimeMillis() %>"></script>
 </body>
 </html>
