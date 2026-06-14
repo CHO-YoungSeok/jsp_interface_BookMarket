@@ -30,7 +30,7 @@
 			<li class="nav-item"><a href="<c:url value='/editBook.jsp?edit=update' />" class="nav-link">도서 수정</a></li>
 			<li class="nav-item"><a href="<c:url value='/editBook.jsp?edit=delete' />" class="nav-link">도서 삭제</a></li>
 			<li class="nav-item"><a href="<c:url value='/admin/memberList.jsp' />" class="nav-link">회원 관리</a></li>
-			<li class="nav-item"><a href="<c:url value='/board/list.jsp' />" class="nav-link">게시판</a></li>
+			<li class="nav-item"><a href="<c:url value='/BoardListAction.do' />" class="nav-link">게시판</a></li>
 			<%
 			// 1순위: admin 권한 검사
 			if (request.isUserInRole("admin")) {

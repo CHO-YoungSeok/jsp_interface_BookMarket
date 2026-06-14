@@ -2,7 +2,7 @@
 <%@ page import="java.sql.*" %>
 <html>
 <head>
-    <link href="./resources/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <title>도서 편집</title>
     <script type="text/javascript">
         function deleteConfirm(id) {
